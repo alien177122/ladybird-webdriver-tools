@@ -1,0 +1,20 @@
+[project]
+name = "ladybird-webdriver-tools"
+version = "0.1.0"
+description = "CLI and library for automating and testing sites on the Ladybird browser via WebDriver"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "BSD-2-Clause"}
+authors = [{name = "Ladybird Community"}]
+keywords = ["ladybird", "webdriver", "browser", "testing", "automation"]
+
+[project.scripts]
+ladybird-wd = "ladybird_wd.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ladybird_wd*"]

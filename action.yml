@@ -1,0 +1,31 @@
+name: "Ladybird WebDriver Tools"
+description: "Run site compatibility checks on the Ladybird browser via WebDriver"
+author: "Ladybird Community"
+branding:
+  icon: "globe"
+  color: "purple"
+inputs:
+  urls-file:
+    description: "Path to file with one URL per line"
+    required: true
+  wait:
+    description: "Seconds to wait after navigation"
+    required: false
+    default: "3"
+  json-output:
+    description: "Path to write JSON report"
+    required: false
+    default: "ladybird-report.json"
+runs:
+  using: "composite"
+  steps:
+    - name: Install Ladybird (Linux)
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ladybird 2>/dev/null || true
+    - name: Run checks
+      shell: bash
+      run: |
+        pip install ladybird-webdriver-tools
+        ladybird-wd check "${{ inputs.urls-file }}" --wait "${{ inputs.wait }}" --json "${{ inputs.json-output }}"
